@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de Antecedentes Policiales</title>
+  <link rel="stylesheet" href="consulta-antecedentes.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Formulario de Consulta -->
+    <section class="formulario-section">
+      <div class="container">
+        <div class="card-form">
+          <div class="form-header">
+            <h1>Consulta de Antecedentes Policiales</h1>
+            <p>Ingrese sus datos personales para consultar sus antecedentes judiciales.</p>
+          </div>
+
+          <form id="consultaForm">
+            <fieldset>
+              <legend>Datos Personales</legend>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="apellidos">Apellidos *</label>
+                  <input type="text" id="apellidos" required>
+                </div>
+                <div class="form-group">
+                  <label for="nombres">Nombres *</label>
+                  <input type="text" id="nombres" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cedula">Cédula de Identidad *</label>
+                  <input type="text" id="cedula" placeholder="Ej: 1234567" required>
+                </div>
+                <div class="form-group">
+                  <label for="fecha-nacimiento">Fecha de Nacimiento *</label>
+                  <input type="date" id="fecha-nacimiento" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="lugar-nacimiento">Lugar de Nacimiento *</label>
+                  <input type="text" id="lugar-nacimiento" required>
+                </div>
+                <div class="form-group">
+                  <label for="sexo">Sexo *</label>
+                  <select id="sexo" required>
+                    <option value="">Seleccione</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="direccion">Domicilio Actual *</label>
+                <input type="text" id="direccion" required>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Consultar Antecedentes</button>
+              <button type="reset" class="btn btn-secondary">Limpiar Datos</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados de Consulta -->
+    <section class="resultados-section" id="resultadosSection">
+      <div class="container">
+        <div class="resultados-header">
+          <h2>Resultados de la Consulta</h2>
+          <button type="button" id="imprimirBtn" class="btn btn-print">Imprimir Certificado</button>
+        </div>
+
+        <div id="resultados" class="resultados">
+          <!-- Los resultados aparecerán aquí dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificado de Antecedentes -->
+    <section class="certificado-section" id="certificadoSection">
+      <div class="container">
+        <div id="certificado" class="certificado">
+          <div class="certificado-header">
+            <div class="header-left">
+              <div class="escudo">🛡️</div>
+            </div>
+            <div class="header-center">
+              <p class="ministerio">MINISTERIO DEL INTERIOR</p>
+              <p class="departamento">DIRECCIÓN NACIONAL DE POLICÍA</p>
+              <p class="titulo-grande">CERTIFICADO DE ANTECEDENTES PENALES</p>
+              <p class="subtitulo">Consulta Personal de Antecedentes Judiciales</p>
+            </div>
+            <div class="header-right">
+              <div class="fecha-emision">
+                <p id="fechaEmision"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="numero-certificado">
+            <p>Número de Consulta: <strong id="numeroConsulta"></strong></p>
+          </div>
+
+          <div class="certificado-body">
+            <section class="seccion">
+              <h3>I. DATOS DE LA PERSONA CONSULTANTE</h3>
+              <div class="datos-grid">
+                <div class="dato">
+                  <span class="etiqueta">Apellidos</span>
+                  <span id="mostrar-apellidos" class="valor"></span>
+                </div>
+                <div class="dato">
+                  <span class="etiqueta">Nombres</span>
+                  <span id="mostrar-nombres" class="valor"></span>
+                </div>
+                <div class="dato">
+                  <span class="etiqueta">Cédula de Identidad</span>
+                  <span id="mostrar-cedula" class="valor"></span>
+                </div>
+                <div class="dato">
+                  <span class="etiqueta">Fecha de Nacimiento</span>
+                  <span id="mostrar-fecha-nacimiento" class="valor"></span>
+                </div>
+                <div class="dato">
+                  <span class="etiqueta">Lugar de Nacimiento</span>
+                  <span id="mostrar-lugar-nacimiento" class="valor"></span>
+                </div>
+                <div class="dato">
+                  <span class="etiqueta">Sexo</span>
+                  <span id="mostrar-sexo" class="valor"></span>
+                </div>
+              </div>
+              <div class="dato dato-full">
+                <span class="etiqueta">Domicilio Actual</span>
+                <span id="mostrar-direccion" class="valor"></span>
+              </div>
+            </section>
+
+            <section class="seccion">
+              <h3>II. ANTECEDENTES JUDICIALES REGISTRADOS</h3>
+              <div id="antecedentesEnCertificado" class="antecedentes-certificado">
+                <!-- Los antecedentes aparecerán aquí dinámicamente -->
+              </div>
+            </section>
+
+            <section class="seccion estado-consulta">
+              <h3>III. RESULTADO DE LA CONSULTA</h3>
+              <p class="mensaje-estado"><strong>Total de antecedentes registrados:</strong> <span id="totalAntecedentes">0</span></p>
+              <p class="mensaje-estado"><strong>Estado de antecedentes:</strong> <span id="estadoAntecedentes"></span></p>
+              <p class="nota">Este certificado es un documento oficial emitido por la Dirección Nacional de Policía. La información contenida en este documento se extrae del Registro Nacional de Antecedentes Penales y refleja el estado actual de los antecedentes judiciales de la persona consultante. Este documento tiene validez legal para fines administrativos, judiciales y civiles.</p>
+            </section>
+          </div>
+
+          <div class="certificado-footer">
+            <p class="firma-linea">_________________________</p>
+            <p class="firma-nombre">Oficial de Antecedentes Policiales</p>
+            <p class="sello">Sello de Autenticidad</p>
+          </div>
+
+          <div class="pie-pagina">
+            <p>Dirección Nacional de Policía | Tel: (595) 21 576-800 | www.policia.gov.py</p>
+            <p>Documento generado automáticamente por el Sistema Nacional de Consulta de Antecedentes</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="consulta-antecedentes.js"></script>
+</body>
+</html>
